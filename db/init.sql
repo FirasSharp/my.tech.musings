@@ -1,0 +1,34 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE category (
+  id   INTEGER PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE post (
+  id          INTEGER PRIMARY KEY,
+  title       TEXT NOT NULL,
+  image       BLOB NOT NULL,
+  content     TEXT NOT NULL,
+  category_id INTEGER REFERENCES category(id) ON DELETE SET NULL,
+  created_at  DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE comment (
+  id         INTEGER PRIMARY KEY,
+  post_id    INTEGER NOT NULL REFERENCES post(id) ON DELETE CASCADE,
+  user_name     TEXT NOT NULL,
+  content    TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE tag (
+  id   INTEGER PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE post_tag (
+  post_id INTEGER NOT NULL REFERENCES post(id) ON DELETE CASCADE,
+  tag_id  INTEGER NOT NULL REFERENCES tag(id) ON DELETE CASCADE,
+  PRIMARY KEY (post_id, tag_id)
+);
