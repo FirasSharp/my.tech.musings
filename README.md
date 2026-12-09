@@ -1,6 +1,12 @@
 # my.tech.musings
 Web Development project for IU
 
+## How to setup
+```
+> npm install
+> npm start // to start
+```
+
 ## Wireframes
 ### Home Page
 ![Home page](docs/wireframe-home.svg)
