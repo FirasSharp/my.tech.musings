@@ -1,7 +1,7 @@
 # my.tech.musings
 Web Development project for IU
 
-## How to setup
+## How to setup and start
 ```
 > npm install
 > npm start // to start

@@ -1,15 +1,23 @@
-var express = require('express');
-var router = express.Router();
+const express = require("express");
+const router = express.Router();
+const database = require("../db");
 
 /* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+router.get("/", function (req, res, next) {
+  res.render("index", { title: "Express" });
 });
 
-router.get('/asdasd', function (req, res, next) {
-  res.json({
-   asd: "asd"
-  })
-})
+router.get("/categories", function (req, res, next) {
+  try {
+    const statement = database.prepare("SELECT * FROM category;");
+    const data = statement.get();
+    res.status(200).json(data);
+  } catch (error) {
+    res.status(500).json({
+      statusCode: 500,
+      Message: error.message,
+    });
+  }
+});
 
 module.exports = router;
