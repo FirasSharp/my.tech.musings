@@ -6,8 +6,8 @@
     "start": "nodemon ./bin/www"
   },
   "engines": {
-    "npm": "11.3.0",
-    "node": "24.0.0"
+    "npm": "11.6.0",
+    "node": "24.9.0"
   },
   "dependencies": {
     "cookie-parser": "~1.4.4",

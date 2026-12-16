@@ -3,6 +3,7 @@ const router = express.Router();
 const database = require("../db");
 const auth = require("../libs/auth");
 require("dotenv").config();
+const sql = database.createTagStore();
 
 /* Entry point, renders HTML page*/
 router.get("/", function (req, res, next) {
@@ -16,8 +17,7 @@ router.post("/auth", auth.authn);
 router.get("/categories", function (req, res, next) {
   try {
     let data = {};
-    const statement = database.prepare("SELECT * FROM category;");
-    data = statement.all();
+    data = sql.all`SELECT * FROM category`;
     if (!data) {
       res.status(200).json({});
       return;
@@ -34,10 +34,8 @@ router.get("/categories", function (req, res, next) {
 router.post("/categories", function (req, res, next) {
   try {
     let data = req.body;
-    const statement = database.prepare(
-      `INSERT INTO category(name) VALUES ('${data.name}')`,
-    );
-    data = statement.run();
+    const result = sql.run`INSERT INTO category(name) VALUES (${data.name})`;
+    data["id"] = result.lastInsertRowid
     res.status(200).json(data);
   } catch (error) {
     res.status(500).json({
