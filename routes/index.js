@@ -31,12 +31,52 @@ router.get("/categories", function (req, res, next) {
   }
 });
 
+router.get("/categories/:id", function (req, res, next) {
+  try {
+    const id = req.params.id;
+    if (!parseInt(req.params.id)) {
+      throw new Error(
+        "id parameter is either missing or it's of the wrong type, id needs to be an integer!",
+      );
+    }
+    let data = sql.get`SELECT * FROM category WHERE id = ${parseInt(req.params.id)}`;
+    if (!data) {
+      res.status(200).json({});
+      return;
+    }
+    res.status(200).json(data);
+  } catch (error) {
+    res.status(500).json({
+      statusCode: 500,
+      Message: error.message,
+    });
+  }
+});
+
 router.post("/categories", function (req, res, next) {
   try {
     let data = req.body;
     const result = sql.run`INSERT INTO category(name) VALUES (${data.name})`;
-    data["id"] = result.lastInsertRowid
-    res.status(200).json(data);
+    data["id"] = result.lastInsertRowid;
+    res.status(201).json(data);
+  } catch (error) {
+    res.status(500).json({
+      statusCode: 500,
+      Message: error.message,
+    });
+  }
+});
+
+router.delete("/categories/:id", function (req, res, next) {
+  try {
+    const id = req.params.id;
+    if (!parseInt(req.params.id)) {
+      throw new Error(
+        "id parameter is either missing or it's of the wrong type, id needs to be an integer!",
+      );
+    }
+    sql.run`DELETE FROM category WHERE id = ${id}`;
+    res.status(204).send({})
   } catch (error) {
     res.status(500).json({
       statusCode: 500,
