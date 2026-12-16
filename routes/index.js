@@ -14,7 +14,7 @@ router.get("/", function (req, res, next) {
 router.post("/auth", auth.authn);
 
 /* Categories Routers */
-router.get("/categories", function (req, res, next) {
+router.get("/categories", async function (req, res, next) {
   try {
     let data = {};
     data = sql.all`SELECT * FROM category`;
@@ -31,7 +31,7 @@ router.get("/categories", function (req, res, next) {
   }
 });
 
-router.get("/categories/:id", function (req, res, next) {
+router.get("/categories/:id", async function (req, res, next) {
   try {
     const id = req.params.id;
     if (!parseInt(req.params.id)) {
@@ -53,7 +53,7 @@ router.get("/categories/:id", function (req, res, next) {
   }
 });
 
-router.post("/categories", function (req, res, next) {
+router.post("/categories", async function (req, res, next) {
   try {
     let data = req.body;
     const result = sql.run`INSERT INTO category(name) VALUES (${data.name})`;
@@ -67,7 +67,7 @@ router.post("/categories", function (req, res, next) {
   }
 });
 
-router.delete("/categories/:id", function (req, res, next) {
+router.delete("/categories/:id", async function (req, res, next) {
   try {
     const id = req.params.id;
     if (!parseInt(req.params.id)) {
@@ -76,7 +76,7 @@ router.delete("/categories/:id", function (req, res, next) {
       );
     }
     sql.run`DELETE FROM category WHERE id = ${id}`;
-    res.status(204).send({})
+    res.status(204).send({});
   } catch (error) {
     res.status(500).json({
       statusCode: 500,

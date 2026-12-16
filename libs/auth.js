@@ -1,7 +1,7 @@
 // function to execute authentication
 const sessions = {}; // js objects are hash tables, O(1) for look up for multiple sessions, the session key is a base64 encoded string of new Date()
 
-const authn = function (req, res, next) {
+const authn = async function (req, res, next) {
   const { username, password } = req.body;
   if (!username || !password) {
     res.status(400).json({
