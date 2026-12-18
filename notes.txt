@@ -1,3 +1,5 @@
 - Had issues with the SQLite native node js library with fetching all data in /categories, found out that even if the query selects all, the get() method on statement returns only the first record, to get all the method all() needs to be used. 
-
 - Learned about database.createTagStore to use template literal tags to improve readability and also fixed previously unsafely implemented string literal sql injection vulnerability.
+- Undiced if full CRUD should be implemented for categories, not sure if Update is needed for category and tags, i believe it is not needed, as of now it will not be implemented
+
+- changed the code to be more readabile by using models and a base model for DRY paradigm

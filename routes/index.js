@@ -2,87 +2,50 @@ const express = require("express");
 const router = express.Router();
 const database = require("../db");
 const auth = require("../libs/auth");
+const { CategoriesModel, TagsModel } = require("../models");
 require("dotenv").config();
-const sql = database.createTagStore();
 
-/* Entry point, renders HTML page*/
+/* Entry point, renders HTML page Router */
 router.get("/", function (req, res, next) {
   res.render("index.html");
 });
 
-/* Authentication router */
+/* Authentication Router */
 router.post("/auth", auth.authn);
 
 /* Categories Routers */
 router.get("/categories", async function (req, res, next) {
-  try {
-    let data = {};
-    data = sql.all`SELECT * FROM category`;
-    if (!data) {
-      res.status(200).json({});
-      return;
-    }
-    res.status(200).json(data);
-  } catch (error) {
-    res.status(500).json({
-      statusCode: 500,
-      Message: error.message,
-    });
-  }
+  CategoriesModel.readAll(res);
 });
 
 router.get("/categories/:id", async function (req, res, next) {
-  try {
-    const id = req.params.id;
-    if (!parseInt(req.params.id)) {
-      throw new Error(
-        "id parameter is either missing or it's of the wrong type, id needs to be an integer!",
-      );
-    }
-    let data = sql.get`SELECT * FROM category WHERE id = ${parseInt(req.params.id)}`;
-    if (!data) {
-      res.status(200).json({});
-      return;
-    }
-    res.status(200).json(data);
-  } catch (error) {
-    res.status(500).json({
-      statusCode: 500,
-      Message: error.message,
-    });
-  }
-});
-
-router.post("/categories", async function (req, res, next) {
-  try {
-    let data = req.body;
-    const result = sql.run`INSERT INTO category(name) VALUES (${data.name})`;
-    data["id"] = result.lastInsertRowid;
-    res.status(201).json(data);
-  } catch (error) {
-    res.status(500).json({
-      statusCode: 500,
-      Message: error.message,
-    });
-  }
+  CategoriesModel.read(res, req.params.id);
 });
 
 router.delete("/categories/:id", async function (req, res, next) {
-  try {
-    const id = req.params.id;
-    if (!parseInt(req.params.id)) {
-      throw new Error(
-        "id parameter is either missing or it's of the wrong type, id needs to be an integer!",
-      );
-    }
-    sql.run`DELETE FROM category WHERE id = ${id}`;
-    res.status(204).send({});
-  } catch (error) {
-    res.status(500).json({
-      statusCode: 500,
-      Message: error.message,
-    });
-  }
+  CategoriesModel.delete(res, req.params.id);
+});
+
+router.post("/categories", async function (req, res, next) {
+  CategoriesModel.create(res, req.body)
+});
+
+/*  Tags Router */
+
+router.get("/tags", async function (req, res, next) {
+  TagsModel.readAll(res);
+});
+
+router.get("/tags/:id", async function (req, res, next) {
+  TagsModel.read(res, req.params.id);
+});
+
+router.delete("/tags/:id", async function (req, res, next) {
+  TagsModel.delete(res, req.params.id);
+});
+
+router.post("/tags", async function (req, res, next) {
+  TagsModel.create(res, req.body)
 });
 
 module.exports = router;
