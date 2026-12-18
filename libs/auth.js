@@ -30,8 +30,8 @@ const authn = async function (req, res, next) {
 const authz = function (req, res, next) {
   const authKey = req.header("AuthKey")
   if(!authKey || !sessions[authKey]) {
-    res.status(401).json({
-      "message": "You don't have the right to access this data."
+    res.status(403).json({
+      "message": "No action can be taken for this resource without authorization."
     })
     return
   }
