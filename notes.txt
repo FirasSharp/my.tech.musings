@@ -3,3 +3,5 @@
 - Undiced if full CRUD should be implemented for categories, not sure if Update is needed for category and tags, i believe it is not needed, as of now it will not be implemented
 
 - changed the code to be more readabile by using models and a base model for DRY paradigm
+
+- generated UI skeleton using claude as scaffolder, i still need to implement all the JS interactions 
