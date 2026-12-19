@@ -2,7 +2,7 @@
 Web Development project for IU
 
 ## How to setup and start
-```
+```bash
 > npm install
 > npm start // to start
 ```
