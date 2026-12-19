@@ -5,11 +5,6 @@ const auth = require("../libs/auth");
 const { CategoriesModel, TagsModel } = require("../models");
 require("dotenv").config();
 
-/* Entry point, renders HTML page Router */
-router.get("/", function (req, res, next) {
-  res.sendFile("index.html");
-});
-
 /* Authentication Router */
 router.post("/auth", auth.authn);
 

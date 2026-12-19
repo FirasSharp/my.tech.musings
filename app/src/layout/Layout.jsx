@@ -4,7 +4,8 @@ import AppNavbar from '../components/AppNavbar';
 
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/panel/new', label: 'New post' },
+  { to: '/about', label: 'About' },
+  { to: '/panel/new', label: 'Admin Panel' },
 ];
 
 export default function Layout() {

@@ -13,6 +13,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'app/dist')));
 
-app.use('/', indexRouter);
+const router = express.Router();
+/* Entry point, renders HTML page Router */
+router.get("/", function (req, res, next) {
+  res.sendFile("index.html");
+});
+
+
+app.use('/api', indexRouter);
 
 module.exports = app;

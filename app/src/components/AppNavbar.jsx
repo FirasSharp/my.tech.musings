@@ -1,8 +1,8 @@
 import { Container, Nav, Navbar } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 
-// links: [{ to: '/', label: 'Home' }]
-export default function AppNavbar({ title = 'Blog', links = [] }) {
+
+export default function AppNavbar({ title = 'My Tech Musings', links = [] }) {
   return (
     <Navbar bg="light" expand="md" className="mb-4">
       <Container>
