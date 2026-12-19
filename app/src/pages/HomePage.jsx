@@ -1,0 +1,30 @@
+import { useState } from 'react';
+import { Col, Row } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
+import PostList from '../components/PostList';
+import Sidebar from '../components/Sidebar';
+import PaginationBar from '../components/PaginationBar';
+import { categories, posts, tags } from '../data/mockData';
+
+export default function HomePage() {
+  const navigate = useNavigate();
+  const [page, setPage] = useState(1);
+  
+  return (
+    <Row>
+      <Col md={8}>
+        <PostList posts={posts} onSelect={(id) => navigate(`/posts/${id}`)} />
+        <PaginationBar page={page} totalPages={3} onChange={setPage} />
+      </Col>
+      <Col md={4}>
+        <Sidebar
+          categories={categories}
+          tags={tags}
+          onSearch={(query) => console.log('search', query)}
+          onCategorySelect={(id) => console.log('category', id)}
+          onTagSelect={(tag) => console.log('tag', tag)}
+        />
+      </Col>
+    </Row>
+  );
+}

@@ -7,7 +7,7 @@ require("dotenv").config();
 
 /* Entry point, renders HTML page Router */
 router.get("/", function (req, res, next) {
-  res.render("index.html");
+  res.sendFile("index.html");
 });
 
 /* Authentication Router */

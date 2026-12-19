@@ -1,0 +1,6 @@
+{
+  "watch": ["."],
+  "ignore": ["app/dist", "app/node_modules", "*.sqlite", "*.db"],
+  "ext": "js,jsx,css,html,json",
+  "exec": "npm --prefix app run build && node ./bin/www"
+}
