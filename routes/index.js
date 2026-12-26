@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const database = require("../db");
 const auth = require("../libs/auth");
-const { CategoriesModel, TagsModel } = require("../models");
+const { CategoriesModel, TagsModel, PostsModel } = require("../models");
 require("dotenv").config();
 
 /* Authentication Router */
@@ -42,5 +42,12 @@ router.delete("/tags/:id", auth.authz, async function (req, res, next) {
 router.post("/tags", auth.authz, async function (req, res, next) {
   TagsModel.create(res, req.body)
 });
+
+
+/* Posts & Comments */
+
+router.get("/posts", async function (req, res, next) {
+  PostsModel.readAll(req)  
+})
 
 module.exports = router;
