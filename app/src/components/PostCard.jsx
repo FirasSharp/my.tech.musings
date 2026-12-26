@@ -13,9 +13,9 @@ export default function PostCard({ post, onSelect }) {
           </Button>
         </Card.Title>
         <Card.Subtitle className="mb-2 text-muted">
-          {post.category} · {new Date(post.created_at).toLocaleDateString()}
+          {post.category_name} · {new Date(post.created_at).toLocaleDateString()}
         </Card.Subtitle>
-        <Card.Text>{excerpt}</Card.Text>
+        <Card.Text>{excerpt}...</Card.Text>
         {post.tags?.map((tag) => (
           <Badge key={tag} bg="secondary" className="me-1">
             {tag}

@@ -47,7 +47,7 @@ router.post("/tags", auth.authz, async function (req, res, next) {
 /* Posts & Comments */
 
 router.get("/posts", async function (req, res, next) {
-  PostsModel.readAll(req)  
+  PostsModel.readAll(res)  
 })
 
 module.exports = router;

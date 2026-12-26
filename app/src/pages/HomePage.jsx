@@ -1,15 +1,27 @@
-import { useState } from 'react';
-import { Col, Row } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
-import PostList from '../components/PostList';
-import Sidebar from '../components/Sidebar';
-import PaginationBar from '../components/PaginationBar';
-import { categories, posts, tags } from '../data/mockData';
+import { useState } from "react";
+import { Col, Row } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
+import PostList from "../components/PostList";
+import Sidebar from "../components/Sidebar";
+import PaginationBar from "../components/PaginationBar";
+import { categories, tags } from "../data/mockData";
+import { Api } from "../data/data";
+import { useEffect } from "react";
 
 export default function HomePage() {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
-  
+  const [posts, setPosts] = useState([]);
+
+  useEffect(async () => {
+    try {
+      const result = await Api.get();
+      setPosts(result);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  }, []);
+
   return (
     <Row>
       <Col md={8}>
@@ -20,9 +32,9 @@ export default function HomePage() {
         <Sidebar
           categories={categories}
           tags={tags}
-          onSearch={(query) => console.log('search', query)}
-          onCategorySelect={(id) => console.log('category', id)}
-          onTagSelect={(tag) => console.log('tag', tag)}
+          onSearch={(query) => console.log("search", query)}
+          onCategorySelect={(id) => console.log("category", id)}
+          onTagSelect={(tag) => console.log("tag", tag)}
         />
       </Col>
     </Row>
