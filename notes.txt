@@ -4,4 +4,8 @@
 
 - changed the code to be more readabile by using models and a base model for DRY paradigm
 
-- generated UI skeleton using claude as scaffolder, i still need to implement all the JS interactions 
+- generated UI skeleton using claude as scaffolder, i still need to implement all the JS interactions
+
+- generated CSS for a neat neo brutalist design without changing the framework nor the UI library (bootcamp)
+
+- I also had issues with debugging as i was not generating debug files/ source maps, as express js is rendering the SPA out of a built source, vite build with sourcemap solves that issue

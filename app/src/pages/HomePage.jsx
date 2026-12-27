@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import PostList from "../components/PostList";
 import Sidebar from "../components/Sidebar";
 import PaginationBar from "../components/PaginationBar";
-import { categories, tags } from "../data/mockData";
+import { categories, posts, tags } from "../data/mockData";
 import { Api } from "../data/data";
 import { useEffect } from "react";
 

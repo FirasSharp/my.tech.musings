@@ -1,0 +1,199 @@
+/* Neo-brutalist theme for react-bootstrap.
+   Import AFTER bootstrap's CSS so these overrides win. */
+
+:root {
+  --nb-bg: #dfe5f2;
+  --nb-main: #88aaee;
+  --nb-accent: #ffdc58;
+  --nb-white: #fff;
+  --nb-black: #000;
+  --nb-radius: 5px;
+  --nb-shadow: 4px 4px 0 0 #000;
+
+  --bs-body-bg: var(--nb-bg);
+  --bs-body-color: var(--nb-black);
+  --bs-secondary-color: rgba(0, 0, 0, 0.65);
+  --bs-border-color: var(--nb-black);
+  --bs-border-width: 2px;
+  --bs-border-radius: var(--nb-radius);
+  --bs-link-color: var(--nb-black);
+  --bs-link-hover-color: var(--nb-black);
+  --bs-focus-ring-color: transparent;
+}
+
+body {
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 800;
+}
+
+a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* navbar */
+.navbar {
+  background-color: var(--nb-white) !important;
+  border-bottom: 2px solid var(--nb-black);
+}
+.navbar-brand {
+  font-weight: 800;
+}
+.navbar .nav-link {
+  font-weight: 700;
+}
+.navbar .nav-link:hover {
+  text-decoration: underline;
+}
+.navbar-toggler {
+  border: 2px solid var(--nb-black);
+  border-radius: var(--nb-radius);
+}
+.navbar-toggler:focus {
+  box-shadow: var(--nb-shadow);
+}
+
+/* buttons */
+.btn {
+  --bs-btn-border-width: 2px;
+  --bs-btn-border-radius: var(--nb-radius);
+  --bs-btn-font-weight: 700;
+  box-shadow: var(--nb-shadow);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn:hover {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.btn:focus-visible {
+  box-shadow: var(--nb-shadow);
+  outline: 3px solid var(--nb-black);
+  outline-offset: 2px;
+}
+.btn-primary {
+  --bs-btn-color: var(--nb-black);
+  --bs-btn-bg: var(--nb-main);
+  --bs-btn-border-color: var(--nb-black);
+  --bs-btn-hover-color: var(--nb-black);
+  --bs-btn-hover-bg: var(--nb-main);
+  --bs-btn-hover-border-color: var(--nb-black);
+  --bs-btn-active-color: var(--nb-black);
+  --bs-btn-active-bg: var(--nb-main);
+  --bs-btn-active-border-color: var(--nb-black);
+  --bs-btn-disabled-color: var(--nb-black);
+  --bs-btn-disabled-bg: var(--nb-main);
+  --bs-btn-disabled-border-color: var(--nb-black);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--nb-black);
+  --bs-btn-bg: var(--nb-white);
+  --bs-btn-border-color: var(--nb-black);
+  --bs-btn-hover-color: var(--nb-black);
+  --bs-btn-hover-bg: var(--nb-accent);
+  --bs-btn-hover-border-color: var(--nb-black);
+  --bs-btn-active-color: var(--nb-black);
+  --bs-btn-active-bg: var(--nb-accent);
+  --bs-btn-active-border-color: var(--nb-black);
+}
+.btn-link {
+  --bs-btn-color: var(--nb-black);
+  --bs-btn-hover-color: var(--nb-black);
+  --bs-btn-active-color: var(--nb-black);
+  --bs-btn-font-weight: 800;
+  box-shadow: none;
+}
+.btn-link:hover {
+  transform: none;
+  text-decoration: underline;
+}
+.input-group .btn {
+  box-shadow: none;
+}
+.input-group .btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* cards */
+.card {
+  --bs-card-border-width: 2px;
+  --bs-card-border-color: var(--nb-black);
+  --bs-card-border-radius: var(--nb-radius);
+  --bs-card-bg: var(--nb-white);
+  box-shadow: var(--nb-shadow);
+}
+
+/* forms */
+.form-control,
+.form-select {
+  background-color: var(--nb-white);
+  border-radius: var(--nb-radius);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--nb-black);
+  box-shadow: var(--nb-shadow);
+  background-color: var(--nb-white);
+}
+.form-label {
+  font-weight: 700;
+}
+
+/* list groups (categories, comments) */
+.list-group {
+  --bs-list-group-border-width: 2px;
+  --bs-list-group-border-color: var(--nb-black);
+  --bs-list-group-border-radius: var(--nb-radius);
+  --bs-list-group-bg: var(--nb-white);
+  --bs-list-group-action-hover-bg: var(--nb-accent);
+  --bs-list-group-action-hover-color: var(--nb-black);
+  --bs-list-group-action-active-bg: var(--nb-accent);
+  --bs-list-group-active-bg: var(--nb-main);
+  --bs-list-group-active-color: var(--nb-black);
+  --bs-list-group-active-border-color: var(--nb-black);
+  box-shadow: var(--nb-shadow);
+}
+.list-group-item.active {
+  font-weight: 700;
+}
+
+/* badges (tags) */
+.badge {
+  border: 2px solid var(--nb-black);
+  border-radius: var(--nb-radius);
+  color: var(--nb-black) !important;
+  font-weight: 700;
+}
+.badge.bg-secondary {
+  background-color: var(--nb-accent) !important;
+}
+
+/* pagination */
+.pagination {
+  --bs-pagination-border-width: 2px;
+  --bs-pagination-border-color: var(--nb-black);
+  --bs-pagination-border-radius: var(--nb-radius);
+  --bs-pagination-color: var(--nb-black);
+  --bs-pagination-bg: var(--nb-white);
+  --bs-pagination-hover-color: var(--nb-black);
+  --bs-pagination-hover-bg: var(--nb-accent);
+  --bs-pagination-hover-border-color: var(--nb-black);
+  --bs-pagination-focus-color: var(--nb-black);
+  --bs-pagination-focus-bg: var(--nb-accent);
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-active-color: var(--nb-black);
+  --bs-pagination-active-bg: var(--nb-main);
+  --bs-pagination-active-border-color: var(--nb-black);
+  --bs-pagination-disabled-color: rgba(0, 0, 0, 0.45);
+  --bs-pagination-disabled-bg: #eee;
+  --bs-pagination-disabled-border-color: var(--nb-black);
+  font-weight: 700;
+}
