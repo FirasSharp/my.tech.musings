@@ -6,10 +6,11 @@ import CommentForm from '../components/CommentForm';
 import { comments, posts } from '../data/mockData';
 
 export default function PostPage() {
-  const { id } = useParams();
+  let { id } = useParams();
+  id = parseInt(id)
 
-  const post = posts.find((p) => p.id === Number(id));
-  const postComments = comments.filter((c) => c.post_id === Number(id));
+  const post = posts.find((p) => p.id === id);
+  const postComments = comments.filter((c) => c.post_id === id);
 
   if (!post) {
     return <p>Post not found.</p>;
@@ -17,13 +18,10 @@ export default function PostPage() {
 
   return (
     <>
-      <Link to={`/panel/edit/${post.id}`} className="float-end">
-        Edit
-      </Link>
       <PostDetail post={post}>
         <MarkdownView content={post.content} />
       </PostDetail>
-      <CommentList comments={postComments} />
+     <CommentList comments={postComments} />
       <CommentForm onSubmit={(data) => console.log('new comment', data)} />
     </>
   );

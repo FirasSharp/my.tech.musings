@@ -13,13 +13,10 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'app/dist')));
 
-const router = express.Router();
-/* Entry point, renders HTML page Router */
-router.get("/", function (req, res, next) {
-  res.sendFile("index.html");
-});
-
-
 app.use('/api', indexRouter);
+app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
+const dist = path.join(__dirname, 'app/dist');
+app.use(express.static(dist));
+app.use((req, res) => res.sendFile(path.join(dist, 'index.html')));
 module.exports = app;

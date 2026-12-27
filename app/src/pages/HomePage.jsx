@@ -13,19 +13,22 @@ export default function HomePage() {
   const [page, setPage] = useState(1);
   const [posts, setPosts] = useState([]);
 
-  useEffect(async () => {
-    try {
-      const result = await Api.get();
-      setPosts(result);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const result = await Api.get();
+        setPosts(result);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+    load();
   }, []);
 
   return (
     <Row>
       <Col md={8}>
-        <PostList posts={posts} onSelect={(id) => navigate(`/posts/${id}`)} />
+        <PostList posts={posts} onSelect={(id) => navigate(`/post/${id}`)} />
         <PaginationBar page={page} totalPages={3} onChange={setPage} />
       </Col>
       <Col md={4}>
