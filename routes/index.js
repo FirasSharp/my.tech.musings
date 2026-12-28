@@ -49,6 +49,10 @@ router.get("/posts", async function (req, res, next) {
   PostsModel.readAll(req, res);
 });
 
+router.get("/posts/count", async function(req, res, next) {
+  PostsModel.count(res)
+})
+
 router.get("/posts/:id", async function(req, res, next) {
   PostsModel.read(res)
 })
