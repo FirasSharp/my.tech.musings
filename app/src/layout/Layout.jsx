@@ -11,7 +11,7 @@ const links = [
 export default function Layout() {
   return (
     <>
-      <AppNavbar title="Blog" links={links} />
+      <AppNavbar title="My Tech Musings" links={links} />
       <Container className="pb-5">
         <Outlet />
       </Container>

@@ -17,8 +17,8 @@ export default function PostCard({ post, onSelect }) {
         </Card.Subtitle>
         <Card.Text>{excerpt}...</Card.Text>
         {post.tags?.map((tag) => (
-          <Badge key={tag} bg="secondary" className="me-1">
-            {tag}
+          <Badge key={tag.id} bg="secondary" className="me-1">
+            {tag.tag_name}
           </Badge>
         ))}
       </Card.Body>
