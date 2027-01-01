@@ -51,7 +51,7 @@ router.get("/posts", async function (req, res, next) {
 });
 
 router.get("/posts/count", async function(req, res, next) {
-  PostsModel.count(res)
+  PostsModel.count(req, res)
 })
 
 router.get("/posts/:id", async function(req, res, next) {

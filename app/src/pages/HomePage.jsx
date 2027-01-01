@@ -42,7 +42,7 @@ export default function HomePage() {
     try {
       const result = await Api.getPosts(1, searchQuery);
       setPosts(result);
-      const total = await Api.getTotalPages();
+      const total = await Api.getTotalPages(searchQuery);
       setTotalPages(total);
     } catch (error) {
       console.error("Error fetching data:", error);

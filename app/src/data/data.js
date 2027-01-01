@@ -1,8 +1,8 @@
 export class Api {
   static async getPosts(index, searchQuery) {
-    let path = `/api/posts?index=${index}`
-    if(searchQuery) {
-      path = `${path}&search=${searchQuery}`
+    let path = `/api/posts?index=${index}`;
+    if (searchQuery) {
+      path = `${path}&search=${searchQuery}`;
     }
     const data = await fetch(path, {
       method: "GET",
@@ -10,8 +10,12 @@ export class Api {
     const result = await data.json();
     return result;
   }
-  static async getTotalPages() {
-    const data = await fetch("/api/posts/count", {
+  static async getTotalPages(searchQuery) {
+    let path = `/api/posts/count`;
+    if (searchQuery) {
+      path = `${path}?search=${searchQuery}`;
+    }
+    const data = await fetch(path, {
       method: "GET",
     });
     const result = await data.json();

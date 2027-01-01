@@ -8,23 +8,24 @@ class PostsModel extends BaseModel {
     try {
       const urlQuery = req.query;
       let data = {};
-      let query = "SELECT p.*, c.name as category_name FROM post AS p INNER JOIN category AS c on p.category_id = c.id";
+      let query =
+        "SELECT p.*, c.name as category_name FROM post AS p INNER JOIN category AS c on p.category_id = c.id";
 
       // filtering
       if (urlQuery["search"]) {
-        const searchQuery = urlQuery["search"].trim().replace(/^"(.*)"$/, '$1'); // replace double quotes to make it valid
-        const escQuery = searchQuery.replaceAll(/[\\%_]/g, '\\$&') // char escape
-        query = `${query} WHERE (p.title LIKE '%${escQuery}%' OR p.content LIKE '%${escQuery}%')`
+        const searchQuery = urlQuery["search"].trim().replace(/^"(.*)"$/, "$1"); // replace double quotes to make it valid
+        const escQuery = searchQuery.replaceAll(/[\\%_]/g, "\\$&"); // char escape
+        query = `${query} WHERE (p.title LIKE '%${escQuery}%' OR p.content LIKE '%${escQuery}%')`;
       }
 
-       // paging
-       query = `${query} LIMIT 3`
+      // paging
+      query = `${query} LIMIT 3`;
       if (urlQuery["index"]) {
         const index = (parseInt(urlQuery.index) - 1) * 3;
         query = `${query} OFFSET ${index}`;
       }
 
-      data = database.prepare(query).all()
+      data = database.prepare(query).all();
 
       for (const d of data) {
         const id = d["id"];
@@ -44,9 +45,17 @@ class PostsModel extends BaseModel {
     }
   }
 
-  static count(res) {
+  static count(req, res) {
     try {
-      let count = sql.get`SELECT (COUNT(*) + 2) / 3 AS total_pages FROM post`;
+      const urlQuery = req.query;
+      let query = `SELECT (COUNT(*) + 2) / 3 AS total_pages FROM post`;
+      if (urlQuery["search"]) {
+        const searchQuery = urlQuery["search"].trim().replace(/^"(.*)"$/, "$1");
+        const escQuery = searchQuery.replaceAll(/[\\%_]/g, "\\$&"); 
+        query = `${query} WHERE (title LIKE '%${escQuery}%' OR content LIKE '%${escQuery}%')`;
+      }
+
+      const count = database.prepare(query).get();
       res.status(200).json({
         total_pages: count["total_pages"],
       });
