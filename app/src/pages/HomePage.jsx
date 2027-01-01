@@ -38,6 +38,17 @@ export default function HomePage() {
     }
   };
 
+  const getFilterPosts = async (searchQuery) => {
+    try {
+      const result = await Api.getPosts(1, searchQuery);
+      setPosts(result);
+      const total = await Api.getTotalPages();
+      setTotalPages(total);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
+
   return (
     <Row>
       <Col md={8}>
@@ -52,7 +63,7 @@ export default function HomePage() {
         <Sidebar
           categories={categories}
           tags={tags}
-          onSearch={(query) => console.log("search", query)}
+          onSearch={getFilterPosts}
           onCategorySelect={(id) => console.log("category", id)}
           onTagSelect={(tag) => console.log("tag", tag)}
         />

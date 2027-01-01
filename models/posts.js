@@ -6,14 +6,25 @@ class PostsModel extends BaseModel {
   static table = "post";
   static readAll(req, res) {
     try {
-      const query = req.query;
+      const urlQuery = req.query;
       let data = {};
-      if (!query["index"]) {
-        data = sql.all`SELECT p.*, c.name as category_name FROM post AS p INNER JOIN category AS c on p.category_id = c.id LIMIT 3`;
-      } else {
-        const index = (parseInt(query.index) - 1) * 3;
-        data = sql.all`SELECT p.*, c.name as category_name FROM post AS p INNER JOIN category AS c on p.category_id = c.id LIMIT 3 OFFSET ${index}`;
+      let query = "SELECT p.*, c.name as category_name FROM post AS p INNER JOIN category AS c on p.category_id = c.id";
+
+      // filtering
+      if (urlQuery["search"]) {
+        const searchQuery = urlQuery["search"].trim().replace(/^"(.*)"$/, '$1'); // replace double quotes to make it valid
+        const escQuery = searchQuery.replaceAll(/[\\%_]/g, '\\$&') // char escape
+        query = `${query} WHERE (p.title LIKE '%${escQuery}%' OR p.content LIKE '%${escQuery}%')`
       }
+
+       // paging
+       query = `${query} LIMIT 3`
+      if (urlQuery["index"]) {
+        const index = (parseInt(urlQuery.index) - 1) * 3;
+        query = `${query} OFFSET ${index}`;
+      }
+
+      data = database.prepare(query).all()
 
       for (const d of data) {
         const id = d["id"];

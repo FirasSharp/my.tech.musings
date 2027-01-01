@@ -1,6 +1,10 @@
 export class Api {
-  static async getPosts(index) {
-    const data = await fetch(`/api/posts?index=${index}`, {
+  static async getPosts(index, searchQuery) {
+    let path = `/api/posts?index=${index}`
+    if(searchQuery) {
+      path = `${path}&search=${searchQuery}`
+    }
+    const data = await fetch(path, {
       method: "GET",
     });
     const result = await data.json();

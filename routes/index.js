@@ -45,6 +45,7 @@ router.post("/tags", auth.authz, async function (req, res, next) {
 
 /* Posts & Comments */
 
+// Joins with Tags and Categories
 router.get("/posts", async function (req, res, next) {
   PostsModel.readAll(req, res);
 });
