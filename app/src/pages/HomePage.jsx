@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import PostList from "../components/PostList";
 import Sidebar from "../components/Sidebar";
 import PaginationBar from "../components/PaginationBar";
-import { categories, posts, tags } from "../data/mockData";
 import { Api } from "../data/data";
 import { useEffect } from "react";
 
@@ -13,14 +12,16 @@ export default function HomePage() {
   const [page, setPage] = useState(1);
   const [posts, setPosts] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
+  const [tags, setTags] = useState([]);
+  const [categories, setCategory] = useState([]);
 
   useEffect(() => {
     const load = async () => {
       try {
-        const result = await Api.getPosts(page);
-        setPosts(result);
-        const total = await Api.getTotalPages();
-        setTotalPages(total);
+        setPosts(await Api.getPosts(page));
+        setTotalPages(await Api.getTotalPages());
+        setTags(await Api.getTags())
+        setCategory(await Api.getCategories())
       } catch (error) {
         console.error("Error fetching data:", error);
       }
@@ -30,8 +31,7 @@ export default function HomePage() {
 
   const getPosts = async (n) => {
     try {
-      const result = await Api.getPosts(n);
-      setPosts(result);
+      setPosts(await Api.getPosts(n));
       setPage(n);
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -40,10 +40,8 @@ export default function HomePage() {
 
   const getFilterPosts = async (searchQuery) => {
     try {
-      const result = await Api.getPosts(1, searchQuery);
-      setPosts(result);
-      const total = await Api.getTotalPages(searchQuery);
-      setTotalPages(total);
+      setPosts(await Api.getPosts(1, searchQuery));
+      setTotalPages(await Api.getTotalPages(searchQuery));
     } catch (error) {
       console.error("Error fetching data:", error);
     }

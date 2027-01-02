@@ -49,13 +49,13 @@ export default function Sidebar({
       <div>
         {tags.map((tag) => (
           <Badge
-            key={tag}
+            key={tag.id}
             bg="secondary"
             className="me-1"
             role="button"
-            onClick={() => onTagSelect?.(tag)}
+            onClick={() => onTagSelect?.(tag.id)}
           >
-            {tag}
+            {tag.name}
           </Badge>
         ))}
       </div>

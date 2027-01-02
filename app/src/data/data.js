@@ -21,4 +21,18 @@ export class Api {
     const result = await data.json();
     return result["total_pages"];
   }
+
+  static async getTags() {
+    const data = await fetch("/api/tags", {
+      method: "GET",
+    });
+    return await data.json();
+  }
+
+  static async getCategories() {
+    const data = await fetch("/api/categories", {
+      method: "GET",
+    });
+    return await data.json();
+  }
 }
