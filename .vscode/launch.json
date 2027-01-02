@@ -10,25 +10,6 @@
         "<node_internals>/**"
       ],
       "program": "${workspaceFolder}/bin/www"
-    },
-    {
-      "name": "C/C++ Runner: Debug Session",
-      "type": "cppdbg",
-      "request": "launch",
-      "args": [],
-      "stopAtEntry": false,
-      "externalConsole": false,
-      "cwd": "/run/media/friscone/denise/git/my.tech.musings",
-      "program": "/run/media/friscone/denise/git/my.tech.musings/build/Debug/outDebug",
-      "MIMode": "gdb",
-      "miDebuggerPath": "gdb",
-      "setupCommands": [
-        {
-          "description": "Enable pretty-printing for gdb",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ]
     }
   ]
 }
